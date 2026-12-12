@@ -4,6 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KatMere Creations | Streamer & Artist</title>
+    <!--
+      KATMERE CREATIONS — v3 (Dec 11, 2026)
+      Built from the v2 rebuild. The Switch OLED prize is now a Gleam
+      COMPETITION, not a charity campaign. Home includes the Gleam link
+      and the live Twitch embed.
+      Competition ends February 1, 2027. US only; shipping paid by shipper.
+      Gleam competition: https://gleam.io/rke5Y/channel-giveaway-like-new-switch-oled
+      Still single-file, Notepad-friendly. Rename to index.html in the
+      site folder/repo (next to the images folder) to publish.
+    -->
+    <!--
+      CLOUDFLARE WEB ANALYTICS — PLACEHOLDER, DO NOT UNCOMMENT UNTIL YOU HAVE A TOKEN
+      1. Go to dash.cloudflare.com > Web Analytics > Add a site > katmerecreations.github.io
+      2. Cloudflare will give you a beacon script like:
+         <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+                 data-cf-beacon='{"token": "PASTE_YOUR_TOKEN_HERE"}'></script>
+      3. Paste that real script here (replace this whole comment), with your real token.
+      No token was invented here. Without a token it will not track anything.
+    -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         /* --- CSS VARIABLES & RESET --- */
@@ -263,6 +282,20 @@
             .portfolio-item { height: 250px; }
             .shiny-text { font-size: 1.5rem; } 
         }
+
+        /* --- V2 ADDITIONS (kept in the same style as the original) --- */
+        .nav-links { flex-wrap: wrap; }
+        .twitch-embed { margin: 2rem auto; max-width: 900px; border-radius: 15px; overflow: hidden; border: 2px solid var(--twitch-purple); box-shadow: 0 0 25px rgba(145, 70, 255, 0.35); }
+        .twitch-embed iframe { display: block; width: 100%; height: 500px; border: 0; }
+        .competition-banner { background: linear-gradient(120deg, rgba(145,70,255,0.25), rgba(59,130,246,0.25)); border: 2px solid var(--twitch-purple); border-radius: 15px; padding: 1.5rem; margin: 2rem auto; max-width: 900px; text-align: center; }
+        .competition-banner:hover { box-shadow: 0 0 20px rgba(145, 70, 255, 0.45); }
+        .competition-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.25rem; }
+        .v2-section { text-align: left; }
+        .v2-section h2 { text-align: center; margin-bottom: 1rem; }
+        .v2-section h3 { margin: 1.5rem 0 0.5rem; color: var(--accent-blue); }
+        .v2-section ul { margin-left: 1.5rem; }
+        .v2-section p { margin-bottom: 0.75rem; }
+        @media (max-width: 768px) { .twitch-embed iframe { height: 280px; } }
     </style>
 </head>
 <body>
@@ -281,6 +314,7 @@
             <li onclick="showSection('home')" class="active" id="nav-home">Home</li>
             <li onclick="showSection('shop')" id="nav-shop">Shop</li>
             <li onclick="showSection('commissions')" id="nav-commissions">Commissions</li>
+            <li onclick="showSection('competition')" id="nav-competition">Competition</li>
         </ul>
     </nav>
 
@@ -289,8 +323,9 @@
         <div id="home" class="section active">
             
             <div class="hero">
+                <!-- Home order: profile + About Me first, then Competition, then Twitch -->
                 <div class="hero-content">
-                    <img src="images/Profile Picture.png" alt="Katmere" class="profile-img">
+                    <img src="images/profile.png" alt="Katmere" class="profile-img">
                     <h1>KATMERE CREATIONS</h1>
                     <p class="tagline">Variety Streamer | D&D Enthusiast | Digital Artist</p>
                     
@@ -306,11 +341,34 @@
                     <div class="about-box">
                         <h2>About Me</h2>
                         <p>
-                            Hello! I am KatMere! Veteran, Artist, Nerd, Gamer, Streamer. 
-                            Welcome to the chaos! Thank you for being here as well as your support!
+                            Welcome! I'm Katmere. I'm a variety streamer who loves diving into a wide genre of video games, 
+                            getting lost in Dungeons & Dragons campaigns, and creating digital art. 
+                            Whether I'm rolling a Nat 20 or panicking in a horror game, I'm just here for the chaos and the vibes.
+                        </p>
+                        <p style="margin-top: 1rem;">
+                            I'm also a Veteran and an Alaska motorcycle rider,
+                            and I love making art for the community.
                         </p>
                     </div>
                 </div>
+                <!-- Competition banner: Gleam link + details page -->
+                <div class="competition-banner">
+                    <h2 style="margin-bottom:0.5rem;">🎁 COMPETITION — Win a Nintendo Switch OLED!</h2>
+                    <p style="color: var(--text-main);">Enter through Gleam and complete the actions there for your entries. Ends February 1, 2027. No donation needed.</p>
+                    <div class="competition-actions">
+                        <a href="https://gleam.io/rke5Y/channel-giveaway-like-new-switch-oled" target="_blank" rel="noopener" class="btn btn-twitch">Enter on Gleam</a>
+                        <a href="#" onclick="showSection('competition'); return false;" class="btn btn-blue">Competition Details</a>
+                    </div>
+                </div>
+                <!-- Live Twitch embed. parent= must match the site domain.
+                     On katmerecreations.github.io use parent=katmerecreations.github.io.
+                     parent=localhost is included so it also works when Johnny
+                     double-clicks / previews the file locally. If a custom domain
+                     is added later, add it as another parent= or the embed breaks. -->
+                <div class="twitch-embed">
+                    <iframe title="kat_mere live on Twitch" src="https://player.twitch.tv/?channel=kat_mere&parent=katmerecreations.github.io&parent=localhost&muted=true" allowfullscreen></iframe>
+                </div>
+
             </div>
 
             <div class="portfolio-section">
@@ -323,6 +381,7 @@
                     <div class="portfolio-item"><img src="images/art4.png" class="portfolio-img zoomable"></div>
                     <div class="portfolio-item"><img src="images/art8.png" class="portfolio-img zoomable"></div>
                     <div class="portfolio-item"><img src="images/art9.png" class="portfolio-img zoomable"></div>
+                    <div class="portfolio-item"><img src="images/art10.png" class="portfolio-img zoomable"></div>
                     <div class="portfolio-item"><img src="images/port1.png" class="portfolio-img zoomable"></div>
                     <div class="portfolio-item"><img src="images/port2.png" class="portfolio-img zoomable"></div>
                     <div class="portfolio-item"><img src="images/port3.png" class="portfolio-img zoomable"></div>
@@ -335,6 +394,7 @@
                     <div class="portfolio-item"><img src="images/port13.png" class="portfolio-img zoomable"></div>
                     <div class="portfolio-item"><img src="images/port14.png" class="portfolio-img zoomable"></div>
                     <div class="portfolio-item"><img src="images/port15.png" class="portfolio-img zoomable"></div>
+                    
                     <div class="portfolio-item"><img src="images/9-ball_ALASKA_WITH_BOLD_ALASKA_white_edge.png" class="portfolio-img zoomable"></div>
                     <div class="portfolio-item"><img src="images/Amphibious_Division.png" class="portfolio-img zoomable"></div>
                     <div class="portfolio-item"><img src="images/Amphibious_Division_duck.png" class="portfolio-img zoomable"></div>
@@ -402,7 +462,6 @@
                     <div class="portfolio-item"><img src="images/Pumpkin_Cutie-Pie_v2.png" class="portfolio-img zoomable"></div>
                     <div class="portfolio-item"><img src="images/Spooky Season - Carl.png" class="portfolio-img zoomable"></div>
                     <div class="portfolio-item"><img src="images/Spooky Season - Done Reaper Color.png" class="portfolio-img zoomable"></div>
-                    <div class="portfolio-item"><img src="images/Spooky Season - Done Reaper Dark.png" class="portfolio-img zoomable"></div>
                     <div class="portfolio-item"><img src="images/Spooky Season - Poison.png" class="portfolio-img zoomable"></div>
                     <div class="portfolio-item"><img src="images/Squirja.png" class="portfolio-img zoomable"></div>
                     <div class="portfolio-item"><img src="images/Tears_of_my_Haters.png" class="portfolio-img zoomable"></div>
@@ -582,7 +641,7 @@
                     <img src="images/Candy_Heart_Orange_605_with_white_edge.png" class="card-img zoomable">
                     <div class="card-content">
                         <div class="card-title">Candy Heart: 605</div>
-                        <a href="https://https://ko-fi.com/s/1cd8dd4fa4" target="_blank" class="btn btn-kofi" style="width: 100%; text-align: center;">Buy on Ko-fi</a>
+                        <a href="https://ko-fi.com/s/1cd8dd4fa4" target="_blank" class="btn btn-kofi" style="width: 100%; text-align: center;">Buy on Ko-fi</a>
                     </div>
                 </div>
                 <div class="card shop-item" data-category="candy">
@@ -593,14 +652,14 @@
                     </div>
                 </div>
 
-                <div class="card shop-item" data-category="helldivers">
+                <div class="card shop-item" data-category="other">
                     <img src="images/BITCHES LOVE CANNONS.png" class="card-img zoomable">
                     <div class="card-content">
                         <div class="card-title">Bitches Love Cannons</div>
                         <a href="https://ko-fi.com/s/3a13920dc6" target="_blank" class="btn btn-kofi" style="width: 100%; text-align: center;">Buy on Ko-fi</a>
                     </div>
                 </div>
-                <div class="card shop-item" data-category="helldivers">
+                <div class="card shop-item" data-category="other">
                     <img src="images/Big Girl Guns.png" class="card-img zoomable">
                     <div class="card-content">
                         <div class="card-title">Big Girl Guns</div>
@@ -680,22 +739,15 @@
                 <div class="card shop-item" data-category="other">
                     <img src="images/Spooky Season - Carl.png" class="card-img zoomable">
                     <div class="card-content">
-                        <div class="card-title">Carl</div>
+                        <div class="card-title">Spooky Season: Carl</div>
                         <a href="https://ko-fi.com/s/327caf87e6" target="_blank" class="btn btn-kofi" style="width: 100%; text-align: center;">Buy on Ko-fi</a>
                     </div>
-                   </div>
+                </div>
                 <div class="card shop-item" data-category="other">
                     <img src="images/Spooky Season - Done Reaper Color.png" class="card-img zoomable">
                     <div class="card-content">
-                        <div class="card-title">Done Reaper Prism</div>
-                        <a href="https://ko-fi.com/s/99e5f67e63" target="_blank" class="btn btn-kofi" style="width: 100%; text-align: center;">Buy on Ko-fi</a>
-                    </div>
-                 </div>
-                <div class="card shop-item" data-category="other">
-                    <img src="images/Spooky Season - Done Reaper Dark.png" class="card-img zoomable">
-                    <div class="card-content">
-                        <div class="card-title">Done Reaper Dark</div>
-                        <a href="https://ko-fi.com/s/99e5f67e63" target="_blank" class="btn btn-kofi" style="width: 100%; text-align: center;">Buy on Ko-fi</a>
+                        <div class="card-title">Spooky Season: Done Reaper</div>
+                        <a href="https://ko-fi.com/thisiskatmere/shop" target="_blank" class="btn btn-kofi" style="width: 100%; text-align: center;">Buy on Ko-fi</a>
                     </div>
                 </div>
                 <div class="card shop-item" data-category="other">
@@ -703,6 +755,13 @@
                     <div class="card-content">
                         <div class="card-title">Witchy Frog</div>
                         <a href="https://ko-fi.com/s/76192017c8" target="_blank" class="btn btn-kofi" style="width: 100%; text-align: center;">Buy on Ko-fi</a>
+                    </div>
+                </div>
+                <div class="card shop-item" data-category="other">
+                    <img src="images/9-ball_ALASKA_WITH_BOLD_ALASKA_white_edge.png" class="card-img zoomable">
+                    <div class="card-content">
+                        <div class="card-title">9-Ball Alaska</div>
+                        <a href="https://ko-fi.com/thisiskatmere/shop" target="_blank" class="btn btn-kofi" style="width: 100%; text-align: center;">Buy on Ko-fi</a>
                     </div>
                 </div>
                 <div class="card shop-item" data-category="other">
@@ -821,6 +880,29 @@
             </div>
         </div>
 
+        <!-- COMPETITION — Gleam entry, no charity/donation -->
+        <div id="competition" class="section v2-section">
+            <h2>🎁 Switch OLED Competition</h2>
+            <p style="text-align:center;"><strong>Prize: Nintendo Switch OLED (practically new), a case, a travel case, and a 512GB memory card.</strong></p>
+            <p style="text-align:center; margin-top: 1rem;">This is a competition run through Gleam — not a charity campaign, and no donation is needed to enter.</p>
+            <div class="competition-actions">
+                <a href="https://gleam.io/rke5Y/channel-giveaway-like-new-switch-oled" target="_blank" rel="noopener" class="btn btn-twitch">Enter the Competition on Gleam</a>
+                <a href="https://www.twitch.tv/kat_mere" target="_blank" rel="noopener" class="btn btn-blue">Follow kat_mere on Twitch</a>
+            </div>
+            <h3>How to enter</h3>
+            <ul>
+                <li>Click the Gleam button above.</li>
+                <li>Complete the entry actions listed on Gleam — each one earns the entries shown there.</li>
+                <li>The winner is drawn through Gleam after the competition closes.</li>
+            </ul>
+            <h3>Details</h3>
+            <ul>
+                <li>Ends: February 1, 2027.</li>
+                <li>Eligibility: US only.</li>
+                <li>Shipping: US only, paid by the shipper — the winner does not pay for shipping.</li>
+            </ul>
+        </div>
+
         <div class="social-bar">
             <a href="https://www.twitch.tv/kat_mere" target="_blank" class="social-link twitch">Twitch</a>
             <a href="https://kick.com/kat-mere" target="_blank" class="social-link kick">Kick</a>
@@ -840,11 +922,17 @@
         function showSection(sectionId) {
             const sections = document.querySelectorAll('.section');
             sections.forEach(sec => sec.classList.remove('active'));
-            document.getElementById(sectionId).classList.add('active');
+            // V2: guard — do not crash if the section does not exist.
+            var target = document.getElementById(sectionId);
+            if (target) target.classList.add('active');
 
             const navLinks = document.querySelectorAll('.nav-links li');
             navLinks.forEach(link => link.classList.remove('active'));
-            document.getElementById('nav-' + sectionId).classList.add('active');
+            // V2: guard — do not crash if a nav id is missing (e.g. a section
+            // added without a matching nav item, or vice versa).
+            var navItem = document.getElementById('nav-' + sectionId);
+            if (navItem) navItem.classList.add('active');
+            window.scrollTo(0, 0);
         }
 
         /* --- SHOP FILTER LOGIC --- */
@@ -1141,5 +1229,6 @@
             });
         }
     </script>
+
 </body>
 </html>
